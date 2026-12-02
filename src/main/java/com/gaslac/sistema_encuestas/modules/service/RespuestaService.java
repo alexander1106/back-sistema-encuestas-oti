@@ -594,7 +594,7 @@ public ExportacionEncuestaDTO exportarRespuestasCrudas(
                         usuario.getFacultad(),
                         usuario.getEscuelaProfesional(),
                         usuario.getFechaEgreso(),
-                        usuario.getSemestre_egreso(),
+                        usuario.getSemestreEgreso(),
                         valores
                 );
             })

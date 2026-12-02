@@ -31,7 +31,7 @@ public class SeguimientoService {
         List<Persona> filas = usuarios.findAll().stream()
                 .filter(u -> tipo.isEmpty() || clasificar(u.getDni()).equals(tipo))
                 .filter(u -> coincide(u.getFacultad(), facultad) && coincide(u.getEscuelaProfesional(), escuela)
-                        && coincide(u.getSemestre_egreso(), cohorte))
+                        && coincide(u.getSemestreEgreso(), cohorte))
                 .filter(u -> (vacio(facultad) && vacio(escuela) && vacio(cohorte)) || clasificar(u.getDni()).equals("EGRESADO"))
                 .map(u -> persona(u, catalogo, envios.getOrDefault(u.getIdUsuario(), Map.of())))
                 .filter(p -> normalizar(p.nombre() + " " + p.documento()).contains(normalizar(busqueda)))
@@ -84,7 +84,7 @@ public class SeguimientoService {
         LocalDateTime ultima = detalle.stream().map(EncuestaDetalle::ultimaRespuesta)
                 .filter(Objects::nonNull).max(Comparator.naturalOrder()).orElse(null);
         return new Persona(u.getIdUsuario(), u.getDni(), nombre(u), tipo, u.getFacultad(),
-                u.getEscuelaProfesional(), u.getSemestre_egreso(), total, respondidas,
+                u.getEscuelaProfesional(), u.getSemestreEgreso(), total, respondidas,
                 total - respondidas, porcentaje(respondidas, total), estado, ultima, detalle);
     }
 
